@@ -470,7 +470,7 @@ inline void vprint(FILE* f, const text_style& ts, string_view fmt,
                    format_args args) {
   auto buf = memory_buffer();
   detail::vformat_to(buf, ts, fmt, args);
-  print(f, FMT_STRING("{}"), string_view(buf.begin(), buf.size()));
+  print(f, fmt::runtime("{}"), string_view(buf.begin(), buf.size()));
 }
 
 /**
